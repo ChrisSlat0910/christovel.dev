@@ -1,13 +1,11 @@
-'use client';
-
-import { motion } from 'motion/react';
-import { FaLinkedin, FaGithub, FaInstagram, FaJava } from 'react-icons/fa';
+import Image from 'next/image';
+import { contactEmail, socialLinks } from '@/lib/profile';
+import { FaLinkedin, FaGithub, FaJava } from 'react-icons/fa';
 import { SiSpringboot, SiPostgresql, SiRedis, SiDocker, SiNextdotjs, SiTypescript } from 'react-icons/si';
 
 const socials = [
-  { icon: FaLinkedin,   href: '#' },
-  { icon: FaGithub,     href: '#' },
-  { icon: FaInstagram,  href: '#' },
+  { icon: FaLinkedin, href: socialLinks.LinkedIn, label: 'LinkedIn' },
+  { icon: FaGithub, href: socialLinks.GitHub, label: 'GitHub' },
 ];
 
 const skillsData = [
@@ -32,14 +30,12 @@ export default function About() {
     <section id="about" className="section-about py-24 relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
 
-        {/* Top small badge — hidden intentionally */}
-
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4 tracking-tight">
-            Chris, <span className="text-white/60">Full Stack Developer</span>
+            About Christovel
           </h2>
           <p className="text-white/70 text-base md:text-lg max-w-xl mx-auto">
-            A little bit about me and my journey in software engineering.
+            Based in North Sulawesi, Indonesia.
           </p>
         </div>
 
@@ -47,17 +43,16 @@ export default function About() {
         <div className="grid md:grid-cols-12 gap-5">
           
           {/* Left Column - Profile Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="md:col-span-5 flex flex-col p-5 rounded-[1.5rem]"
             style={{ background: '#0D0D0D', border: '1px solid rgba(255,255,255,0.06)' }}
           >
             <div className="relative rounded-2xl overflow-hidden aspect-[4/4.5] mb-6 border border-white/5">
-              <img
+              <Image
+                fill
+                sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
                 src="/Profesional_1.jpeg"
-                alt="Profile"
+                alt="Christovel Slat"
                 className="w-full h-full object-cover object-top opacity-90 mix-blend-lighten"
                 referrerPolicy="no-referrer"
               />
@@ -70,12 +65,12 @@ export default function About() {
             </div>
 
             <div className="px-1">
-              <h3 className="text-2xl font-semibold text-white mb-2">Hi, I'm Christovel Slat</h3>
-              <p className="text-white/50 text-base mb-6">Frontend-Focused Full Stack Developer.</p>
+              <h3 className="text-2xl font-semibold text-white mb-2">Hi, I&apos;m Christovel Slat</h3>
+              <p className="text-white/50 text-base mb-6">Frontend-focused developer.</p>
               
               <div className="flex gap-3 mb-8">
-                {socials.map((s, i) => (
-                  <a key={i} href={s.href} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors">
+                {socials.map((s) => (
+                  <a key={s.label} href={s.href} aria-label={s.label} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors">
                     <s.icon size={16} />
                   </a>
                 ))}
@@ -88,7 +83,7 @@ export default function About() {
                  </div>
                  <div className="flex items-center gap-4 text-white/60 text-sm">
                     <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40">✉️</div> 
-                    chrisslat9@gmail.com
+                    <a href={'mailto:' + contactEmail} className="rounded-sm hover:text-white">{contactEmail}</a>
                  </div>
                  <div className="flex items-center gap-4 text-white/60 text-sm">
                     <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40">🗣️</div> 
@@ -96,19 +91,15 @@ export default function About() {
                  </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column - Info Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <div
             className="md:col-span-7 flex flex-col p-8 rounded-[1.5rem]"
             style={{ background: '#0D0D0D', border: '1px solid rgba(255,255,255,0.06)' }}
           >
             <p className="text-white/80 text-base md:text-lg leading-relaxed mb-10">
-              Full Stack Developer with a strong focus on frontend engineering. I build polished, performant UIs using React, Next.js, and TypeScript and wire them to production-ready backends when the project calls for it.
+              I build interfaces with React, Next.js, and TypeScript and connect them to APIs when the project calls for it. My work spans marketplace workflows, interactive tourism, and Android news delivery.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-14 border-b border-white/[0.04] pb-12 overflow-hidden">
@@ -121,7 +112,7 @@ export default function About() {
                     className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity" 
                     style={{ backgroundColor: tech.color }}
                   />
-                  <tech.icon size={16} color={tech.color} className="relative z-10" />
+                  <tech.icon aria-hidden="true" size={16} color={tech.color} className="relative z-10" />
                   <span className="text-white/70 text-sm font-medium relative z-10 group-hover:text-white transition-colors">
                     {tech.name}
                   </span>
@@ -147,7 +138,7 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

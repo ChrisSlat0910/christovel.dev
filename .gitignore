@@ -7,4 +7,7 @@ coverage/
 .env*
 !.env.example
 .next/
-node_modules/
+*.tsbuildinfo
+/build_out.txt
+/build_output.txt
+/next-env.d.ts
