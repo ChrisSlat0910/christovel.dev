@@ -1,9 +1,26 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/syne";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
+
+const title = "Christovel Slat | Frontend-Focused Developer";
+const description = "Christovel Slat builds web applications with React, Next.js, and TypeScript. Explore selected marketplace, tourism, and mobile projects.";
 
 export const metadata: Metadata = {
-  title: "Christovel Slat - Personal Web",
-  description: "Frontend-Focused Full Stack Developer Portfolio based in Indonesia. Specialized in React, Next.js, TypeScript, and modern UI Engineering.",
+  title,
+  description,
+  ...(siteUrl && {
+    metadataBase: siteUrl,
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: "/",
+      images: [{ url: "/Profesional_1.jpeg", alt: "Christovel Slat" }],
+    },
+  }),
 };
 
 export default function RootLayout({

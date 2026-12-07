@@ -1,5 +1,3 @@
-"use client";
-
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -9,11 +7,12 @@ import Contact from "../components/Contact";
 export default function Page() {
   return (
     <div className="min-h-screen text-white relative">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
-        <About />
         <Work />
+        <About />
         <Experience />
         <Contact />
       </main>
