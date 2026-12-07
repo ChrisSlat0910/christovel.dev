@@ -112,7 +112,7 @@ export default function About() {
                     className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity" 
                     style={{ backgroundColor: tech.color }}
                   />
-                  <tech.icon size={16} color={tech.color} className="relative z-10" />
+                  <tech.icon aria-hidden="true" size={16} color={tech.color} className="relative z-10" />
                   <span className="text-white/70 text-sm font-medium relative z-10 group-hover:text-white transition-colors">
                     {tech.name}
                   </span>

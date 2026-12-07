@@ -55,12 +55,12 @@ export default function Navbar() {
     >
       {/* Logo */}
       <a
-        href="#home" aria-label="Home"
+        href="#home" aria-label="CS Chris home"
         className="flex items-center justify-center hover:opacity-80 transition-opacity group shrink-0"
         style={{ fontFamily: 'var(--font-logo)' }}
       >
         <div className={`flex items-center justify-center rounded-lg bg-white text-black font-bold tracking-tighter transition-all duration-500 shrink-0 ${scrolled ? 'w-9 h-9 sm:w-10 sm:h-10 text-xl' : 'w-8 h-8 lg:w-8 lg:h-8 mr-0 lg:mr-2 text-base lg:text-base'}`}>
-          C<span className="text-gray-500">S</span>
+          CS
         </div>
         <span className={`text-white transition-all duration-500 font-medium tracking-tight overflow-hidden hidden lg:block ${scrolled ? 'w-0 opacity-0' : 'w-auto opacity-100 text-xl'}`}>
           Chris<span className="text-[#888]">.</span>
