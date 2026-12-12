@@ -1,48 +1,87 @@
-const capabilities = [
+import Link from 'next/link';
+import { FiArrowUpRight } from 'react-icons/fi';
+import TechnologyBadge from '@/components/TechnologyBadge';
+
+const webProjects = [
   {
-    title: 'Frontend systems',
-    summary: 'React, Next.js, TypeScript',
-    detail: 'Responsive interfaces, reusable components, and REST API integration. On Vendly, the listing editor pairs the form with a live preview.',
-    project: '/projects/vendly',
+    name: 'Aegis',
+    href: '/projects/aegis',
+    contribution: 'Built the interface for configuring financial scenarios and visualizing the simulation results.',
   },
   {
-    title: 'Backend and data',
-    summary: 'Spring Boot, PostgreSQL, Redis',
-    detail: 'API development, relational data modeling, and versioned Flyway migrations. Vendly also uses Redis for rate limiting.',
-    project: '/projects/vendly',
-  },
-  {
-    title: 'Content and interactive media',
-    summary: 'WordPress, JavaScript, Marzipano',
-    detail: 'MyLikupang combines a tourism catalog with interactive 360° tours across eight destinations.',
-    project: '/projects/mylikupang',
-  },
-  {
-    title: 'Android development',
-    summary: 'Java, Android SDK, Firebase',
-    detail: 'SpiritKawanua combines a REST API, in-app article browsing, and push notifications for breaking news.',
-    project: '/projects/spiritkawanua',
+    name: 'MyLikupang',
+    href: '/projects/mylikupang',
+    contribution: 'Developed a 360° tour covering eight destinations in two months and integrated a local product catalog.',
   },
 ];
+
+const technicalStack = [
+  { area: 'Web', tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+  { area: 'Backend', tools: ['Java', 'Spring Boot', 'Spring Security'] },
+  { area: 'Data', tools: ['PostgreSQL', 'Redis', 'Flyway'] },
+  { area: 'Mobile', tools: ['Android SDK', 'Firebase'] },
+  { area: 'Delivery', tools: ['Git', 'Docker', 'Vercel', 'Railway'] },
+];
+
+const cardClass = 'flex min-w-0 flex-col rounded-3xl border border-white/10 bg-[#111] p-6 sm:p-7';
+const projectLinkClass = 'group inline-flex min-h-11 w-fit items-center gap-2 rounded-md text-sm font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white';
 
 export default function Experience() {
   return (
     <section id="experience" aria-labelledby="skills-title" className="section-experience relative overflow-hidden py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <h2 id="skills-title" className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Skills &amp; expertise</h2>
-        <div className="grid items-start gap-4 md:grid-cols-2">
-          {capabilities.map(({ title, summary, detail, project }) => (
-            <details key={title} className="card p-6">
-              <summary className="cursor-pointer rounded-md text-lg font-semibold">
-                {title}
-                <span className="mt-2 block text-sm font-normal text-white/70">{summary}</span>
-              </summary>
-              <p className="mt-4 leading-relaxed text-white/75">{detail}</p>
-              <a href={project} className="mt-4 inline-flex rounded-md text-sm font-medium underline underline-offset-4">
-                See an example <span className="sr-only"> of {title.toLowerCase()}</span>
-              </a>
-            </details>
-          ))}
+        <h2 id="skills-title" className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Skills &amp; Expertise</h2>
+
+        <div data-layout="skills-bento" className="grid gap-4 md:grid-cols-3">
+          <article className={cardClass + ' md:col-span-2'}>
+            <h3 className="mb-5 text-2xl font-semibold tracking-tight">Web applications</h3>
+            <ul className="grid gap-3 lg:grid-cols-2">
+              {webProjects.map(({ name, href, contribution }) => (
+                <li key={href} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 pb-4 pt-1">
+                  <Link href={href} className={projectLinkClass}>
+                    {name} <FiArrowUpRight aria-hidden="true" />
+                  </Link>
+                  <p className="text-sm leading-relaxed text-white/75">{contribution}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className={cardClass + ' md:col-start-1 md:row-start-2'}>
+            <h3 className="mb-3 text-2xl font-semibold tracking-tight">APIs &amp; data</h3>
+            <p className="mb-3 text-sm leading-relaxed text-white/75">
+              Built Vendly’s marketplace APIs with role-based access, full-text listing search, and versioned database migrations.
+            </p>
+            <Link href="/projects/vendly" className={projectLinkClass + ' mt-auto'}>
+              View Vendly <FiArrowUpRight aria-hidden="true" />
+            </Link>
+          </article>
+
+          <article className={cardClass + ' md:col-start-2 md:row-start-2'}>
+            <h3 className="mb-3 text-2xl font-semibold tracking-tight">Android development</h3>
+            <p className="mb-3 text-sm leading-relaxed text-white/75">
+              Built SpiritKawanua’s Android news app with Java and REST APIs, then integrated in-app article viewing and push notifications.
+            </p>
+            <Link href="/projects/spiritkawanua" className={projectLinkClass + ' mt-auto'}>
+              View SpiritKawanua <FiArrowUpRight aria-hidden="true" />
+            </Link>
+          </article>
+
+          <aside aria-labelledby="stack-title" className={cardClass + ' bg-[#161616] md:col-start-3 md:row-start-1 md:row-span-2'}>
+            <h3 id="stack-title" className="mb-5 text-2xl font-semibold tracking-tight">Project stack</h3>
+            <dl className="grid gap-4 sm:grid-cols-2 md:grid-cols-1">
+              {technicalStack.map(({ area, tools }) => (
+                <div key={area}>
+                  <dt className="mb-2 text-sm font-medium text-white/70">{area}</dt>
+                  <dd>
+                    <ul className="flex flex-wrap gap-2">
+                      {tools.map((tool) => <TechnologyBadge key={tool} name={tool} />)}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </div>
     </section>

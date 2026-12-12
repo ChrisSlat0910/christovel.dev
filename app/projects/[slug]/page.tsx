@@ -1,3 +1,4 @@
+import TechnologyBadge from '@/components/TechnologyBadge';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -46,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
         ← Back to selected work
       </Link>
       <header className="mb-12 max-w-3xl">
-        <p className="mb-3 text-sm text-white/65">{project.category} · {project.year}</p>
+        <p className="mb-3 text-sm text-white/65">{project.category}{project.year && <> · {project.year}</>}</p>
         <h1 className="mb-5 text-4xl font-bold tracking-tight sm:text-6xl">{project.title}</h1>
         <p className="text-lg leading-relaxed text-white/75">{project.overview}</p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -82,6 +83,9 @@ export default async function ProjectPage({ params }: Props) {
         </section>
         <section className="card p-6">
           <h2 className="mb-4 text-xl font-semibold">Technology stack</h2>
+          <ul aria-label="Core technologies" className="mb-5 flex flex-wrap gap-2">
+            {project.stack.map((technology) => <TechnologyBadge key={technology} name={technology} />)}
+          </ul>
           <ul className="list-disc space-y-2 pl-5 text-white/75">
             {project.techStackText.map((technology) => <li key={technology}>{technology}</li>)}
           </ul>

@@ -13,8 +13,19 @@ test('home exposes direct contact, the CV, and a skip link', async () => {
   assert.equal(cv.subarray(0, 5).toString(), '%PDF-');
 });
 
+test('skills bento links to the work that supports each capability', () => {
+  const skills = home.match(/<section id="experience".*?<\/section>/s)?.[0];
+  assert.ok(skills);
+  assert.match(skills, /data-layout="skills-bento"/);
+  assert.match(skills, /Project stack/);
+  for (const slug of ['aegis', 'mylikupang', 'vendly', 'spiritkawanua']) {
+    assert.ok(skills.includes('href="/projects/' + slug + '"'));
+  }
+});
+
 for (const [slug, title, thumbnail] of [
   ['vendly', 'Vendly', 'vendly-thumb.webp'],
+  ['aegis', 'Aegis', 'aegis-thumb.webp'],
   ['mylikupang', 'MyLikupang.com', 'MyLikupang_1-thumb.webp'],
   ['spiritkawanua', 'SpiritKawanua News App', 'Spirit_1-thumb.webp'],
 ]) {
@@ -25,7 +36,7 @@ for (const [slug, title, thumbnail] of [
 
     const html = await readFile('.next/server/app' + path + '.html', 'utf8');
     assert.ok(html.includes(title));
-    if (slug === 'vendly' || slug === 'mylikupang') {
+    if (slug !== 'spiritkawanua') {
       assert.match(html, /Project scope/);
       assert.match(html, /Implementation decision/);
       assert.match(html, /What shipped/);

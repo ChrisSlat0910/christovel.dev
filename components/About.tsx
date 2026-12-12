@@ -1,28 +1,24 @@
 import Image from 'next/image';
 import { contactEmail, socialLinks } from '@/lib/profile';
-import { FaLinkedin, FaGithub, FaJava } from 'react-icons/fa';
-import { SiSpringboot, SiPostgresql, SiRedis, SiDocker, SiNextdotjs, SiTypescript } from 'react-icons/si';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import TechnologyBadge from '@/components/TechnologyBadge';
 
 const socials = [
   { icon: FaLinkedin, href: socialLinks.LinkedIn, label: 'LinkedIn' },
   { icon: FaGithub, href: socialLinks.GitHub, label: 'GitHub' },
 ];
 
-const skillsData = [
-  { name: 'Java', icon: FaJava, color: '#ED8B00' },
-  { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
-  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
-  { name: 'Redis', icon: SiRedis, color: '#DC382D' },
-  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
-  { name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF' },
-  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' }
-];
+const featuredSkills = ['React', 'Next.js', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'Docker'];
 
 const experienceList = [
-  { role: 'Project-based Developer', company: 'Ministry of Tourism & Creative Economy', period: 'Oct 2022 – Dec 2022', note: 'Government contract · mylikupang.com' },
-  { role: 'Mobile App Developer (Internship)', company: 'SpiritKawanua News', period: 'Mar 2022 – Aug 2022', note: 'Android · Java · REST API' },
-  { role: 'IT Support Engineer (Internship)', company: 'Kominfo', period: 'Feb 2022 – Aug 2022', note: 'Infrastructure · Hardware support' },
-  { role: 'Frontend Web Developer', company: 'Freelance', period: '2021 – 2023', note: 'HTML, CSS, Bootstrap, React' },
+  { role: 'Freelance Web Developer', company: 'Self-employed', period: '2021 – 2023', note: 'Built responsive client websites and handled requirements, wireframes, deployment, and handover.' },
+  { role: 'Project-Based Web Developer', company: 'Ministry of Tourism and Creative Economy', period: 'Oct 2022 – Dec 2022', note: 'Developed a 360° tour for eight destinations in two months and integrated a catalog across three categories.' },
+  { role: 'Mobile Application Developer', company: 'SpiritKawanua News', period: 'Mar 2022 – Aug 2022', note: 'Developed the Java Android app with REST APIs, WebView article rendering, and push notifications.' },
+];
+
+const education = [
+  { qualification: 'MSc in Informatics Engineering', institution: 'Universitas Hasanuddin', period: '2024 – 2026' },
+  { qualification: 'Bachelor of Applied Science (D4) in Informatics Engineering', institution: 'Politeknik Negeri Manado', period: '2019 – 2023', detail: 'GPA 3.55 / 4.00' },
 ];
 
 export default function About() {
@@ -35,7 +31,7 @@ export default function About() {
             About Christovel
           </h2>
           <p className="text-white/70 text-base md:text-lg max-w-xl mx-auto">
-            Based in North Sulawesi, Indonesia.
+            Based in Manado, Indonesia.
           </p>
         </div>
 
@@ -65,8 +61,8 @@ export default function About() {
             </div>
 
             <div className="px-1">
-              <h3 className="text-2xl font-semibold text-white mb-2">Hi, I&apos;m Christovel Slat</h3>
-              <p className="text-white/50 text-base mb-6">Frontend-focused developer.</p>
+              <h3 className="text-2xl font-semibold text-white mb-2">Christovel Clever Slat</h3>
+              <p className="text-white/50 text-base mb-6">Software engineer and full-stack developer.</p>
               
               <div className="flex gap-3 mb-8">
                 {socials.map((s) => (
@@ -79,7 +75,7 @@ export default function About() {
               <div className="flex flex-col gap-4 pt-6 border-t border-white/[0.05]">
                  <div className="flex items-center gap-4 text-white/60 text-sm">
                     <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40">📍</div> 
-                    North Sulawesi, Indonesia
+                    Manado, Indonesia
                  </div>
                  <div className="flex items-center gap-4 text-white/60 text-sm">
                     <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40">✉️</div> 
@@ -87,7 +83,7 @@ export default function About() {
                  </div>
                  <div className="flex items-center gap-4 text-white/60 text-sm">
                     <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40">🗣️</div> 
-                    Indonesian, English
+                    Indonesian (native), English (intermediate)
                  </div>
               </div>
             </div>
@@ -99,27 +95,14 @@ export default function About() {
             style={{ background: '#0D0D0D', border: '1px solid rgba(255,255,255,0.06)' }}
           >
             <p className="text-white/80 text-base md:text-lg leading-relaxed mb-10">
-              I build interfaces with React, Next.js, and TypeScript and connect them to APIs when the project calls for it. My work spans marketplace workflows, interactive tourism, and Android news delivery.
+              I have a master’s degree in Informatics Engineering and build full-stack web and mobile applications. My work includes an interactive tourism site, a community marketplace prototype, and an Android news app.
             </p>
 
-            <div className="flex flex-wrap gap-3 mb-14 border-b border-white/[0.04] pb-12 overflow-hidden">
-              {skillsData.map((tech, i) => (
-                <div
-                  key={i}
-                  className="group relative flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 bg-[#0A0A0A] transition-all overflow-hidden cursor-default"
-                >
-                  <div 
-                    className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity" 
-                    style={{ backgroundColor: tech.color }}
-                  />
-                  <tech.icon aria-hidden="true" size={16} color={tech.color} className="relative z-10" />
-                  <span className="text-white/70 text-sm font-medium relative z-10 group-hover:text-white transition-colors">
-                    {tech.name}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ul aria-label="Core technologies" className="mb-10 flex flex-wrap gap-2 border-b border-white/10 pb-8">
+              {featuredSkills.map((skill) => <TechnologyBadge key={skill} name={skill} />)}
+            </ul>
 
+            <h3 className="mb-6 text-xl font-semibold">Work experience</h3>
             <div className="flex flex-col gap-6 relative">
               {/* Vertical line marker for timeline */}
               <div className="absolute left-1.5 top-2 bottom-2 w-px bg-white/10" />
@@ -131,12 +114,24 @@ export default function About() {
                   
                   <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-1">
                     <span className="text-white text-base font-semibold">{exp.role}</span>
-                    <span className="text-white/40 text-xs md:text-sm font-mono mt-1 md:mt-0">{exp.period}</span>
+                    <span className="text-white/65 text-xs md:text-sm font-mono mt-1 md:mt-0">{exp.period}</span>
                   </div>
                   <div className="text-white/60 text-sm mb-1">{exp.company}</div>
-                  <div className="text-white/30 text-xs">{exp.note}</div>
+                  <div className="text-white/65 text-xs">{exp.note}</div>
                 </div>
               ))}
+            </div>
+            <div className="mt-10 border-t border-white/10 pt-8">
+              <h3 className="mb-5 text-xl font-semibold">Education</h3>
+              <ul className="space-y-5">
+                {education.map(({ qualification, institution, period, detail }) => (
+                  <li key={qualification}>
+                    <p className="font-semibold">{qualification}</p>
+                    <p className="mt-1 text-sm text-white/70">{institution} · {period}</p>
+                    {detail && <p className="mt-1 text-sm text-white/70">{detail}</p>}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
