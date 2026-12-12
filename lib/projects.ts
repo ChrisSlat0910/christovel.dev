@@ -19,6 +19,7 @@ export type Project = {
   year?: string;
   thumbnail: string;
   link?: string;
+  linkLabel?: string;
   github?: string;
   stack: string[];
   description: string;
@@ -27,9 +28,51 @@ export type Project = {
   techStackText: string[];
   highlights: string[];
   gallery: string[];
+  galleryCaptions?: Record<string, string>;
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'klinikku',
+    title: 'Klinikku',
+    category: 'Clinic Operations Platform',
+    year: '2026',
+    thumbnail: '/images/klinikku-thumb.webp',
+    link: 'https://klinikku-portfolio.vercel.app/preview',
+    linkLabel: 'Open interactive demo',
+    github: 'https://github.com/ChrisSlat0910/klinikku',
+    stack: ['Nuxt', 'Vue.js', 'TypeScript', 'Laravel', 'MySQL', 'Redis'],
+    description: 'A multi-tenant platform for Indonesian clinics, covering patient registration, clinical care, pharmacy, laboratory, and billing.',
+    overview: 'A clinic operations platform that follows a patient visit from registration and queue management through examination, pharmacy, and billing. The public demo lets visitors switch roles and explore the workflow with sample data.',
+    caseStudy: {
+      scope: 'Klinikku includes a staff web workspace, a platform administration console, a Laravel API, and patient mobile app source.',
+      decision: 'The staff workspace is organized around clinic roles and a shared patient visit. The public demo runs independently of the backend, so visitors can explore role handoffs without an account.',
+      delivery: 'The interactive web demo is available with synthetic data. The repository contains the connected API and Expo patient app source. Connected staging and mobile store releases are pending.',
+    },
+    techStackText: [
+      'Nuxt 4, Vue 3, and TypeScript for the web workspace',
+      'Laravel 13, PHP, MySQL, and Redis for the connected API',
+      'Expo and React Native for the patient app source',
+    ],
+    highlights: [
+      'Front desk registration, appointment management, and patient queues',
+      'Examination notes, prescriptions, lab orders, and referrals',
+      'Prescription dispensing, drug stock, and billing workflows',
+      'Clinic onboarding and support tickets in the platform console',
+    ],
+    gallery: [
+      '/images/klinikku-queue.webp',
+      '/images/klinikku-clinical.webp',
+      '/images/klinikku-pharmacy.webp',
+      '/images/klinikku-platform.webp',
+    ],
+    galleryCaptions: {
+      '/images/klinikku-queue.webp': 'Front desk · Patient queue and visit status',
+      '/images/klinikku-clinical.webp': 'Doctor workspace · Clinical examination',
+      '/images/klinikku-pharmacy.webp': 'Pharmacy · Prescriptions and dispensing status',
+      '/images/klinikku-platform.webp': 'Platform console · Clinic support tickets',
+    },
+  },
   {
     slug: 'vendly',
     overview: 'Vendly gives interest groups a dedicated space to trade. Its listing editor pairs the form with a live preview, and the seller dashboard brings performance charts and messages into one workspace.',

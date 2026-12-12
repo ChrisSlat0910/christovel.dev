@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
         <h1 className="mb-5 text-4xl font-bold tracking-tight sm:text-6xl">{project.title}</h1>
         <p className="text-lg leading-relaxed text-white/75">{project.overview}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          {project.link && <a href={project.link} className="btn-white">View live project</a>}
+          {project.link && <a href={project.link} className="btn-white">{project.linkLabel ?? 'View live project'}</a>}
           {project.github && <a href={project.github} className="btn-outline">View source on GitHub</a>}
         </div>
       </header>
@@ -95,14 +95,18 @@ export default async function ProjectPage({ params }: Props) {
       <section aria-labelledby="gallery-title">
         <h2 id="gallery-title" className="mb-6 text-2xl font-semibold">Project gallery</h2>
         <div className="grid gap-6 sm:grid-cols-2">
-          {project.gallery.map((screenshot, index) => (
-            <figure key={screenshot} className="card overflow-hidden">
-              <a href={screenshot} className="relative block aspect-[4/3] bg-black" aria-label={'Open full-size screenshot ' + (index + 1)}>
-                <Image src={screenshot} alt="" fill sizes="(min-width: 1152px) 524px, (min-width: 640px) 45vw, 90vw" className="object-contain" />
-              </a>
-              <figcaption className="px-4 py-3 text-sm text-white/75">{project.title} · Screenshot {index + 1}</figcaption>
-            </figure>
-          ))}
+          {project.gallery.map((screenshot, index) => {
+            const caption = project.galleryCaptions?.[screenshot] ?? project.title + ' · Screenshot ' + (index + 1);
+
+            return (
+              <figure key={screenshot} className="card overflow-hidden">
+                <a href={screenshot} className="relative block aspect-[4/3] bg-black" aria-label={'Open full-size screenshot: ' + caption}>
+                  <Image src={screenshot} alt="" fill sizes="(min-width: 1152px) 524px, (min-width: 640px) 45vw, 90vw" className="object-contain" />
+                </a>
+                <figcaption className="px-4 py-3 text-sm text-white/75">{caption}</figcaption>
+              </figure>
+            );
+          })}
         </div>
       </section>
     </main>
