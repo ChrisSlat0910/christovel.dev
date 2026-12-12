@@ -24,6 +24,7 @@ test('skills bento links to the work that supports each capability', () => {
 });
 
 for (const [slug, title, thumbnail] of [
+  ['klinikku', 'Klinikku', 'klinikku-thumb.webp'],
   ['vendly', 'Vendly', 'vendly-thumb.webp'],
   ['aegis', 'Aegis', 'aegis-thumb.webp'],
   ['mylikupang', 'MyLikupang.com', 'MyLikupang_1-thumb.webp'],
@@ -40,6 +41,13 @@ for (const [slug, title, thumbnail] of [
       assert.match(html, /Project scope/);
       assert.match(html, /Implementation decision/);
       assert.match(html, /What shipped/);
+    }
+    if (slug === 'klinikku') {
+      assert.ok(html.includes('href="https://klinikku-portfolio.vercel.app/preview"'));
+      assert.ok(html.includes('href="https://github.com/ChrisSlat0910/klinikku"'));
+      for (const view of ['queue', 'clinical', 'pharmacy', 'platform']) {
+        assert.ok(html.includes('href="/images/klinikku-' + view + '.webp"'));
+      }
     }
     if (slug === 'mylikupang') {
       assert.doesNotMatch(html, /href="https:\/\/mylikupang\.com/);

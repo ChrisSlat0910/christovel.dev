@@ -2,10 +2,10 @@ import { FaJava } from 'react-icons/fa';
 import { FiDatabase } from 'react-icons/fi';
 import {
   SiAndroid, SiBootstrap, SiCss, SiDocker, SiExpress, SiFirebase, SiFlyway,
-  SiGit, SiGithub, SiGooglegemini, SiHtml5, SiJavascript, SiJsonwebtokens,
-  SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPhp, SiPostgresql, SiRailway,
+  SiGit, SiGithub, SiGooglegemini, SiHtml5, SiJavascript, SiJsonwebtokens, SiLaravel,
+  SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiNuxt, SiPhp, SiPostgresql, SiRailway,
   SiReact, SiRedis, SiSpringboot, SiSpringsecurity, SiTailwindcss, SiTypescript,
-  SiVercel, SiWordpress,
+  SiVercel, SiVuedotjs, SiWordpress,
 } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 
@@ -24,10 +24,12 @@ const logos: Record<string, { icon: IconType; color: string }> = {
   Java: { icon: FaJava, color: '#f8a256' },
   JavaScript: { icon: SiJavascript, color: '#f7df1e' },
   JWT: { icon: SiJsonwebtokens, color: '#ef8ee3' },
+  Laravel: { icon: SiLaravel, color: '#ff7266' },
   MongoDB: { icon: SiMongodb, color: '#47ce7a' },
   MySQL: { icon: SiMysql, color: '#71b8e1' },
   'Next.js': { icon: SiNextdotjs, color: '#f5f5f5' },
   'Node.js': { icon: SiNodedotjs, color: '#83cd66' },
+  Nuxt: { icon: SiNuxt, color: '#4ade80' },
   PHP: { icon: SiPhp, color: '#aba5e9' },
   PostgreSQL: { icon: SiPostgresql, color: '#79afd5' },
   Railway: { icon: SiRailway, color: '#c9acff' },
@@ -39,6 +41,7 @@ const logos: Record<string, { icon: IconType; color: string }> = {
   'Tailwind CSS': { icon: SiTailwindcss, color: '#38bdf8' },
   TypeScript: { icon: SiTypescript, color: '#60a5fa' },
   Vercel: { icon: SiVercel, color: '#f5f5f5' },
+  'Vue.js': { icon: SiVuedotjs, color: '#42d392' },
   WordPress: { icon: SiWordpress, color: '#69b7db' },
 };
 

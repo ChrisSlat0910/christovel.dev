@@ -13,8 +13,9 @@ export default function Work() {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <h2 id="work-title" className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Selected work</h2>
         <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => {
-            const verticalPan = project.slug === 'spiritkawanua' || project.slug === 'aegis';
+          {projects.map((project, index) => {
+            const featured = index === 0;
+            const verticalPan = featured || project.slug === 'spiritkawanua' || project.slug === 'aegis';
             const { props: hoverCover } = getImageProps({
               src: project.gallery[0] ?? project.thumbnail,
               alt: '',
@@ -25,9 +26,9 @@ export default function Work() {
             return (
               <article
                 key={project.slug}
-                className={['group relative flex flex-col rounded-3xl border border-white/10 bg-[#111] focus-within:border-white/50', styles.card, verticalPan && styles.vertical].filter(Boolean).join(' ')}
+                className={['group relative flex flex-col rounded-3xl border border-white/10 bg-[#111] focus-within:border-white/50', styles.card, verticalPan && styles.vertical, featured && 'md:col-span-2 md:grid md:grid-cols-2'].filter(Boolean).join(' ')}
               >
-                <div className="relative aspect-[21/13] overflow-hidden rounded-t-3xl bg-black">
+                <div className={'relative aspect-[21/13] overflow-hidden rounded-t-3xl bg-black' + (featured ? ' md:aspect-auto md:rounded-tr-none md:rounded-bl-3xl' : '')}>
                   <picture className="absolute inset-0">
                     <source
                       media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
@@ -50,9 +51,9 @@ export default function Work() {
                     <FiArrowUpRight size={16} />
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className={'flex flex-1 flex-col p-6' + (featured ? ' lg:p-9' : '')}>
                   <p className="mb-2 text-sm text-white/65">{project.category}{project.year && <> · {project.year}</>}</p>
-                  <h3 className="mb-3 text-2xl font-bold">{project.title}</h3>
+                  <h3 className={'mb-3 text-2xl font-bold' + (featured ? ' md:text-3xl' : '')}>{project.title}</h3>
                   <p className="mb-5 text-sm leading-relaxed text-white/70">{project.overview}</p>
                   <ul aria-label="Technology stack" className="mb-5 flex flex-wrap gap-2 text-xs text-white/75">
                     {project.stack.map((technology) => (
