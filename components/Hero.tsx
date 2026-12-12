@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cvFilename, cvPath } from "@/lib/profile";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 
 export default function Hero() {
@@ -12,23 +13,22 @@ export default function Hero() {
             className="flex-1 text-center lg:text-left"
           >
             <div className="text-4xl lg:text-5xl font-semibold text-white mb-6 tracking-tight">
-              Christovel Slat
+              Christovel Clever Slat
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-white leading-tight mb-4">
-              Frontend-Focused Developer
+              Software Engineer
             </h1>
 
             <p className="mb-10 text-lg leading-relaxed text-white/70 sm:text-xl">
-              I build web applications with React, Next.js, and TypeScript,
-              from marketplace dashboards to interactive tourism experiences.
+              Full-stack web and mobile development with JavaScript, TypeScript, Java, and REST APIs.
             </p>
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-6 mb-4">
               <a href="#work" className="btn-white px-8 py-3.5 rounded-xl border border-white">
                 View My Work <FiArrowRight aria-hidden="true" />
               </a>
-              <a href="/Christovel_Clever_Slat_Frontend_CV.pdf" download className="btn-outline px-8 py-3.5 rounded-xl">
+              <a href={cvPath} download={cvFilename} className="btn-outline px-8 py-3.5 rounded-xl">
                 Download CV <FiDownload aria-hidden="true" />
               </a>
             </div>

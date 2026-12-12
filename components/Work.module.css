@@ -1,0 +1,86 @@
+.card {
+  --card-glow: #00ffcc;
+  isolation: isolate;
+}
+
+.card:nth-child(2) { --card-glow: #ff00ff; }
+.card:nth-child(3) { --card-glow: #0077ff; }
+.card:nth-child(4) { --card-glow: #39ff14; }
+
+.card::before {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid var(--card-glow);
+  border-radius: inherit;
+  box-shadow: 0 10px 40px -10px var(--card-glow);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover {
+  object-position: left center;
+}
+
+.vertical .cover {
+  object-position: center top;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    z-index: 1;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover .arrow {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 400ms ease-out;
+  }
+
+  .card:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card::before {
+      transition: opacity 400ms ease-out;
+    }
+
+    .cover {
+      transition: object-position 5s ease-in-out, transform 400ms ease-out;
+    }
+
+    .arrow {
+      transform: translateY(12px);
+      transition: opacity 300ms ease-out, transform 300ms ease-out;
+    }
+
+    .card:hover:not(:active) {
+      transform: scale(1.02);
+    }
+
+    .card:hover .cover {
+      object-position: right center;
+      transform: scale(1.05);
+    }
+
+    .vertical:hover .cover {
+      object-position: center bottom;
+      transform: none;
+    }
+
+    .card:hover .arrow {
+      transform: translateY(0);
+    }
+  }
+}

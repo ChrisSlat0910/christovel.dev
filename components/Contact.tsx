@@ -1,6 +1,6 @@
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import { FiArrowUpRight, FiMail, FiGitBranch } from 'react-icons/fi';
-import { contactEmail, socialLinks } from '@/lib/profile';
+import { contactEmail, professionalTitle, socialLinks } from '@/lib/profile';
 
 const emailLink = 'mailto:' + contactEmail;
 const profileLinks = [
@@ -163,7 +163,7 @@ export default function Contact() {
                   Christovel Slat
                 </span>
               </div>
-              <p className="text-white/65 text-xs leading-relaxed">Frontend-focused developer<br className="sm:hidden" /> · Manado, North Sulawesi, Indonesia</p>
+              <p className="text-white/65 text-xs leading-relaxed">{professionalTitle}<br className="sm:hidden" /> · Manado, North Sulawesi, Indonesia</p>
             </div>
 
             {/* Nav links */}

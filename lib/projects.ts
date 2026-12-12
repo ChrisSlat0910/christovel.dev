@@ -16,7 +16,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  year: string;
+  year?: string;
   thumbnail: string;
   link?: string;
   github?: string;
@@ -39,12 +39,12 @@ export const projects: Project[] = [
       delivery: 'The deployed app includes the listing editor, a seller dashboard, and user and listing management. The public repository provides the implementation and database migrations.',
     },
     title: 'Vendly',
-    category: 'Full Stack · Deployed',
+    category: 'Community Marketplace Prototype',
     year: '2025',
     thumbnail: '/images/vendly-thumb.webp',
     link: 'https://vendly-eta.vercel.app',
     github: 'https://github.com/ChrisSlat0910/vendly',
-    stack: [techMap.spring, techMap.postgres, techMap.redis, techMap.next],
+    stack: [techMap.next, 'React', 'TypeScript', techMap.spring, techMap.postgres, techMap.redis, 'Flyway'],
     description: 'A community-driven marketplace platform where people from any interest group can buy, sell, and trade within their own trusted space. Built with a long-term vision of custom transaction flows per community type.',
     techStackText: [
       'Java 21, Spring Boot 4.x',
@@ -73,12 +73,35 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: 'aegis',
+    title: 'Aegis',
+    category: 'AI Financial Stress Tester',
+    thumbnail: '/images/aegis-thumb.webp',
+    link: 'https://aegis-fire.vercel.app',
+    github: 'https://github.com/ChrisSlat0910/aegis',
+    stack: ['React', 'TypeScript', 'Google Gemini API', 'Vercel'],
+    description: 'A React and TypeScript application for exploring how economic stress scenarios might affect portfolio resilience.',
+    overview: 'Configure asset allocation and retirement targets, then explore simulated economic scenarios through an interactive dashboard.',
+    caseStudy: {
+      scope: 'Developed a responsive React and TypeScript application with configurable scenarios and interactive data visualization.',
+      decision: 'Integrated the Google Gemini API to simulate economic scenarios and present their implications through a visual interface.',
+      delivery: 'Deployed the application on Vercel. The screenshot shows the public demo with its default inputs before a simulation.',
+    },
+    techStackText: ['React, TypeScript', 'Google Gemini API', 'Vercel'],
+    highlights: [
+      'Scenario configuration for economic stress testing',
+      'Interactive portfolio and retirement inputs',
+      'Responsive interfaces and data visualization',
+    ],
+    gallery: ['/images/aegis.webp'],
+  },
+  {
     slug: 'mylikupang',
     overview: 'Built under a tourism ministry contract, MyLikupang brings eight destinations into a single site. Marzipano powers the 360° tours, while WordPress organizes the destination information and local product catalog.',
     caseStudy: {
       scope: 'Project-based web development for a tourism platform delivered under contract to Indonesia’s Ministry of Tourism and Creative Economy.',
       decision: 'Marzipano handles the interactive panoramas, while WordPress handles the tourism pages and product catalog. This separates the tour viewer from the content that visitors browse alongside it.',
-      delivery: 'The platform covered eight destinations with 360° tours and included a mapped tourism database and a catalog for local food, homestays, and handicrafts.',
+      delivery: 'Delivered 360° tours for eight destinations within two months, plus a local catalog spanning food, homestays, and handicrafts.',
     },
     title: 'MyLikupang.com',
     category: 'Government Contract · Web Dev',
