@@ -1,0 +1,74 @@
+.navigation {
+  position: relative;
+}
+
+.navigation::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.45rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navigation:focus-visible::after {
+  opacity: 1;
+}
+
+.social {
+  --social-accent: #dfdfdf;
+}
+
+.social[data-network="LinkedIn"] {
+  --social-accent: #78baff;
+}
+
+.social:focus-visible {
+  color: var(--social-accent);
+  border-color: var(--social-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navigation:hover {
+    color: white;
+  }
+
+  .navigation:hover::after {
+    opacity: 1;
+  }
+
+  .social:hover {
+    color: var(--social-accent);
+    border-color: color-mix(in srgb, var(--social-accent) 68%, transparent);
+    background: color-mix(in srgb, var(--social-accent) 11%, #111);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .navigation::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease-out, opacity 200ms ease-out;
+  }
+
+  .navigation:hover::after,
+  .navigation:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .social,
+  .social svg {
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .social:hover {
+    transform: translateY(-3px);
+  }
+
+  .social:hover svg {
+    transform: scale(1.12);
+  }
+}
