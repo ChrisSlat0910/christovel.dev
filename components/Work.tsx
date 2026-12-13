@@ -30,7 +30,7 @@ export default function Work() {
                 key={project.slug}
                 className={['group relative flex flex-col rounded-2xl border border-white/10 bg-[#111] focus-within:border-white/50', styles.card, verticalPan && styles.vertical, firstRow ? 'lg:col-span-3' : 'lg:col-span-2', lastCard && 'md:max-lg:col-span-2 md:max-lg:grid md:max-lg:grid-cols-2'].filter(Boolean).join(' ')}
               >
-                <div className={'relative h-36 overflow-hidden rounded-t-2xl bg-black sm:h-40' + (lastCard ? ' md:max-lg:h-auto md:max-lg:rounded-tr-none md:max-lg:rounded-bl-2xl' : '')}>
+                <div className={styles.media + ' relative h-36 overflow-hidden rounded-t-2xl bg-black sm:h-40' + (lastCard ? ' md:max-lg:h-auto md:max-lg:rounded-tr-none md:max-lg:rounded-bl-2xl' : '')}>
                   <picture className="absolute inset-0">
                     <source
                       media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
@@ -69,7 +69,7 @@ export default function Work() {
                     aria-label={'Preview ' + project.title}
                     className="mt-auto inline-flex w-fit items-center gap-2 rounded-md min-h-11 text-sm font-semibold after:absolute after:inset-0 after:rounded-3xl group-hover:underline"
                   >
-                    Preview project <FiArrowUpRight aria-hidden="true" />
+                    Preview project <FiArrowUpRight aria-hidden="true" className={styles.ctaArrow} />
                   </Link>
                 </div>
               </article>

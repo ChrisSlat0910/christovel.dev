@@ -1,0 +1,69 @@
+.card {
+  --skill-accent: #55e6d0;
+  position: relative;
+  isolation: isolate;
+}
+
+.card:nth-child(2) { --skill-accent: #84aaff; }
+.card:nth-child(3) { --skill-accent: #b5ec79; }
+.card:nth-child(4) { --skill-accent: #c7a4ff; }
+
+.card::before {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--skill-accent) 55%, transparent);
+  border-radius: inherit;
+  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--skill-accent) 14%, transparent), transparent 66%);
+  box-shadow: 0 12px 32px -21px var(--skill-accent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card:has(a:focus-visible)::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    z-index: 1;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .example:hover,
+  .stack li:hover {
+    border-color: color-mix(in srgb, var(--skill-accent) 50%, transparent);
+    background-color: color-mix(in srgb, var(--skill-accent) 9%, #141414);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card,
+  .example,
+  .stack li,
+  .link svg {
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card::before {
+    transition: opacity 220ms ease-out;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .example:hover,
+  .stack li:hover {
+    transform: translateY(-2px);
+  }
+
+  .link:hover svg,
+  .example:hover .link svg {
+    transform: translate(3px, -3px);
+  }
+}
