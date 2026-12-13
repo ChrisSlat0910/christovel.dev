@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section id="home" className="section-hero relative min-h-[80svh] lg:min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 w-full relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row items-center gap-7 lg:gap-20">
           
           {/* Left Content */}
           <div
@@ -16,7 +16,7 @@ export default function Hero() {
               Christovel Clever Slat
             </div>
 
-            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-white leading-tight mb-4">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white leading-tight mb-4">
               Software Engineer
             </h1>
 
@@ -35,21 +35,20 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Content - Hero Image (hidden on mobile) */}
           <div
-            className="hidden lg:flex flex-1 relative w-full max-w-md lg:max-w-[440px] mx-auto lg:ml-auto mt-10 lg:mt-0"
+            className="order-first relative mx-auto w-32 sm:w-40 lg:order-none lg:ml-auto lg:w-full lg:max-w-[440px] lg:flex-1"
           >
             {/* Background Blob/Shape */}
             <div className="absolute inset-0 bg-white/[0.03] rounded-[3rem] transform rotate-3 scale-105 border border-white/5" />
             
             {/* Main Image */}
-            <div className="relative w-full rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl border border-white/10 bg-[#111]">
+            <div className="relative w-full rounded-3xl overflow-hidden aspect-square shadow-2xl border border-white/10 bg-[#111]">
               <Image
-                src="/Profesional_1.jpeg"
-                alt="Christovel Slat"
+                src="/hero-christovel.webp"
+                alt="Christovel Clever Slat"
                 fill
-                sizes="(min-width: 1024px) 440px, 1px"
-                className="w-full h-full object-cover object-top"
+                sizes="(min-width: 1024px) 440px, (min-width: 640px) 160px, 128px"
+                className="object-cover object-top"
                 referrerPolicy="no-referrer"
               />
             </div>
