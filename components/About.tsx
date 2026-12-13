@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { contactEmail, socialLinks } from '@/lib/profile';
+import { contactEmail, portraitPath, socialLinks } from '@/lib/profile';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import TechnologyBadge from '@/components/TechnologyBadge';
 
@@ -47,9 +47,9 @@ export default function About() {
               <Image
                 fill
                 sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
-                src="/Profesional_1.jpeg"
+                src={portraitPath}
                 alt="Christovel Slat"
-                className="w-full h-full object-cover object-top opacity-90 mix-blend-lighten"
+                className="w-full h-full object-cover object-top"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute bottom-4 inset-x-0 flex justify-center">

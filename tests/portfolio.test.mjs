@@ -9,7 +9,10 @@ test('home exposes direct contact, the CV, and a skip link', async () => {
   assert.match(home, /href="mailto:chrisslat9@gmail\.com"/);
   assert.doesNotMatch(home, /Message Sent!|href="#"/);
   assert.match(home, /href="#main-content"/);
-  assert.match(home, /hero-christovel\.webp/);
+  for (const section of ['home', 'about']) {
+    const markup = home.split('<section id="' + section + '"')[1]?.split('</section>')[0];
+    assert.ok(markup?.includes('hero-christovel.webp'));
+  }
   const cv = await readFile('public/Christovel_Clever_Slat_Frontend_CV.pdf');
   assert.equal(cv.subarray(0, 5).toString(), '%PDF-');
 });
