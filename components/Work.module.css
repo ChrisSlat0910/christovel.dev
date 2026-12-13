@@ -6,6 +6,7 @@
 .card:nth-child(2) { --card-glow: #ff00ff; }
 .card:nth-child(3) { --card-glow: #0077ff; }
 .card:nth-child(4) { --card-glow: #39ff14; }
+.card:nth-child(5) { --card-glow: #c7a4ff; }
 
 .card::before {
   position: absolute;
@@ -13,7 +14,16 @@
   z-index: -1;
   border: 1px solid var(--card-glow);
   border-radius: inherit;
-  box-shadow: 0 10px 40px -10px var(--card-glow);
+  box-shadow: 0 14px 35px -15px var(--card-glow);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 25%, rgb(255 255 255 / 18%) 50%, transparent 75%);
   content: "";
   opacity: 0;
   pointer-events: none;
@@ -43,7 +53,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .card {
-    transition: transform 400ms ease-out;
+    transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .card:active {
@@ -53,11 +63,11 @@
 
   @media (hover: hover) and (pointer: fine) {
     .card::before {
-      transition: opacity 400ms ease-out;
+      transition: opacity 240ms ease-out;
     }
 
     .cover {
-      transition: object-position 5s ease-in-out, transform 400ms ease-out;
+      transition: object-position 1100ms ease-in-out, transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     .arrow {
@@ -66,12 +76,12 @@
     }
 
     .card:hover:not(:active) {
-      transform: scale(1.02);
+      transform: translateY(-6px) scale(1.025);
     }
 
     .card:hover .cover {
       object-position: right center;
-      transform: scale(1.05);
+      transform: scale(1.08);
     }
 
     .vertical:hover .cover {
@@ -81,6 +91,24 @@
 
     .card:hover .arrow {
       transform: translateY(0);
+    }
+
+    .ctaArrow {
+      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .card:hover .ctaArrow {
+      transform: translate(4px, -4px);
+    }
+
+    .card:hover .media::after {
+      animation: cover-sheen 650ms ease-out;
+    }
+
+    @keyframes cover-sheen {
+      from { opacity: 0; transform: translateX(-56%); }
+      20% { opacity: 1; }
+      to { opacity: 0; transform: translateX(56%); }
     }
   }
 }

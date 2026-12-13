@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FiArrowUpRight } from 'react-icons/fi';
 import TechnologyBadge from '@/components/TechnologyBadge';
+import styles from './Experience.module.css';
 
 const webProjects = [
   {
@@ -23,8 +24,8 @@ const technicalStack = [
   { area: 'Delivery', tools: ['Git', 'Docker', 'Vercel', 'Railway'] },
 ];
 
-const cardClass = 'flex min-w-0 flex-col rounded-3xl border border-white/10 bg-[#111] p-6 sm:p-7';
-const projectLinkClass = 'group inline-flex min-h-11 w-fit items-center gap-2 rounded-md text-sm font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white';
+const cardClass = styles.card + ' flex min-w-0 flex-col rounded-3xl border border-white/10 bg-[#111] p-6 sm:p-7';
+const projectLinkClass = styles.link + ' inline-flex min-h-11 w-fit items-center gap-2 rounded-md text-sm font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white';
 
 export default function Experience() {
   return (
@@ -37,7 +38,7 @@ export default function Experience() {
             <h3 className="mb-5 text-2xl font-semibold tracking-tight">Web applications</h3>
             <ul className="grid gap-3 lg:grid-cols-2">
               {webProjects.map(({ name, href, contribution }) => (
-                <li key={href} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 pb-4 pt-1">
+                <li key={href} className={styles.example + ' rounded-2xl border border-white/10 bg-white/[0.03] px-4 pb-4 pt-1'}>
                   <Link href={href} className={projectLinkClass}>
                     {name} <FiArrowUpRight aria-hidden="true" />
                   </Link>
@@ -69,7 +70,7 @@ export default function Experience() {
 
           <aside aria-labelledby="stack-title" className={cardClass + ' bg-[#161616] md:col-start-3 md:row-start-1 md:row-span-2'}>
             <h3 id="stack-title" className="mb-5 text-2xl font-semibold tracking-tight">Project stack</h3>
-            <dl className="grid gap-4 sm:grid-cols-2 md:grid-cols-1">
+            <dl className={styles.stack + ' grid gap-4 sm:grid-cols-2 md:grid-cols-1'}>
               {technicalStack.map(({ area, tools }) => (
                 <div key={area}>
                   <dt className="mb-2 text-sm font-medium text-white/70">{area}</dt>
