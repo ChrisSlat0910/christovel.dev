@@ -17,6 +17,11 @@ export default function ProjectPreview({ slug, onClose }: { slug: string; onClos
     if (preview && !preview.open) preview.showModal();
   }, []);
 
+  function dismiss() {
+    dialog.current?.close();
+    onClose();
+  }
+
   if (!project) return null;
 
   return (
@@ -24,9 +29,12 @@ export default function ProjectPreview({ slug, onClose }: { slug: string; onClos
       ref={dialog}
       aria-labelledby="project-preview-title"
       className={styles.preview + ' fixed inset-0 m-auto w-[calc(100%-1.5rem)] max-w-6xl max-h-[calc(100dvh-1.5rem)] overflow-hidden rounded-2xl border border-white/15 bg-[#0c0c0c] p-0 text-white shadow-2xl sm:w-[calc(100%-3rem)] sm:rounded-3xl'}
-      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        dismiss();
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (event.target === event.currentTarget) dismiss();
       }}
     >
       <div className="relative">
@@ -34,7 +42,7 @@ export default function ProjectPreview({ slug, onClose }: { slug: string; onClos
           type="button"
           aria-label="Close project preview"
           className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/20 bg-black/90 hover:bg-white/15 sm:right-5 sm:top-5"
-          onClick={() => dialog.current?.close()}
+          onClick={dismiss}
         >
           <FiX size={20} aria-hidden="true" />
         </button>
@@ -66,7 +74,7 @@ export default function ProjectPreview({ slug, onClose }: { slug: string; onClos
                   Source code <FiArrowUpRight aria-hidden="true" />
                 </a>
               )}
-              <Link href={'/projects/' + project.slug} className="btn-outline min-h-11" onClick={() => dialog.current?.close()}>
+              <Link href={'/projects/' + project.slug} className="btn-outline min-h-11" onClick={dismiss}>
                 Full case study
               </Link>
             </div>
