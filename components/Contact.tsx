@@ -1,6 +1,7 @@
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import { FiArrowUpRight, FiMail, FiGitBranch } from 'react-icons/fi';
 import { contactEmail, professionalTitle, socialLinks } from '@/lib/profile';
+import styles from './Contact.module.css';
 
 const emailLink = 'mailto:' + contactEmail;
 const profileLinks = [
@@ -149,58 +150,60 @@ export default function Contact() {
           {/* Divider */}
           <div className="h-px bg-white/[0.05] mb-12" />
 
-          {/* Footer row */}
-          <div
-            className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
-          >
-            {/* Brand */}
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center text-black text-xs font-bold tracking-tighter">
-                  CS
+          <footer aria-label="Portfolio footer">
+            <div
+              className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
+            >
+              {/* Brand */}
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center text-black text-xs font-bold tracking-tighter">
+                    CS
+                  </div>
+                  <span className="text-white font-semibold text-sm" style={{ fontFamily: 'var(--font-logo)' }}>
+                    Christovel Slat
+                  </span>
                 </div>
-                <span className="text-white font-semibold text-sm" style={{ fontFamily: 'var(--font-logo)' }}>
-                  Christovel Slat
-                </span>
+                <p className="text-white/65 text-xs leading-relaxed">{professionalTitle}<br className="sm:hidden" /> · Manado, North Sulawesi, Indonesia</p>
               </div>
-              <p className="text-white/65 text-xs leading-relaxed">{professionalTitle}<br className="sm:hidden" /> · Manado, North Sulawesi, Indonesia</p>
+
+              {/* Nav links */}
+              <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-1">
+                {[
+                  { label: 'About', href: '#about' },
+                  { label: 'Projects', href: '#work' },
+                  { label: 'Skills', href: '#experience' },
+                  { label: 'Contact', href: '#contact' },
+                ].map(({ label, href }) => (
+                  <a key={label} href={href} className={styles.navigation + ' inline-flex min-h-11 items-center rounded-sm text-sm text-white/75'}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+
+              {/* Socials */}
+              <div className="flex items-center gap-3">
+                {profileLinks.map(({ Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    data-network={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.social + ' grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.03] text-white/75'}
+                  >
+                    <Icon size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* Nav links */}
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {[
-                { label: 'About', href: '#about' },
-                { label: 'Projects', href: '#work' },
-                { label: 'Skills', href: '#experience' },
-                { label: 'Contact', href: '#contact' },
-              ].map(({ label, href }) => (
-                <a key={label} href={href} className="text-xs text-white/65 hover:text-white transition-colors">
-                  {label}
-                </a>
-              ))}
+            {/* Copyright */}
+            <div className="mt-10 pt-6 border-t border-white/[0.03] flex items-center justify-between">
+              <p className="text-white/65 text-xs">&copy; {new Date().getFullYear()} Christovel Slat. All rights reserved.</p>
             </div>
-
-            {/* Socials */}
-            <div className="flex items-center gap-3">
-              {profileLinks.map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full border border-white/[0.07] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-white hover:border-white/20 hover:bg-white/[0.07] transition-all duration-200"
-                >
-                  <Icon size={14} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Copyright */}
-          <div className="mt-10 pt-6 border-t border-white/[0.03] flex items-center justify-between">
-            <p className="text-white/65 text-xs">&copy; {new Date().getFullYear()} Christovel Slat. All rights reserved.</p>
-          </div>
+          </footer>
 
         </div>
       </section>
