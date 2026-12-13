@@ -9,6 +9,7 @@ test('home exposes direct contact, the CV, and a skip link', async () => {
   assert.match(home, /href="mailto:chrisslat9@gmail\.com"/);
   assert.doesNotMatch(home, /Message Sent!|href="#"/);
   assert.match(home, /href="#main-content"/);
+  assert.match(home, /hero-christovel\.webp/);
   const cv = await readFile('public/Christovel_Clever_Slat_Frontend_CV.pdf');
   assert.equal(cv.subarray(0, 5).toString(), '%PDF-');
 });
@@ -33,6 +34,7 @@ for (const [slug, title, thumbnail] of [
   test(slug + ' has a static case study and a lightweight WebP thumbnail', async () => {
     const path = '/projects/' + slug;
     assert.ok(home.includes('href="' + path + '"'));
+    assert.ok(home.includes('data-project-preview="' + slug + '"'));
     assert.ok(manifest.routes[path]);
 
     const html = await readFile('.next/server/app' + path + '.html', 'utf8');

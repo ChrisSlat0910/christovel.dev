@@ -4,18 +4,20 @@ import Link from 'next/link';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { projects } from '@/lib/projects';
 import styles from './Work.module.css';
+import WorkPreview from './WorkPreview';
 
-const coverSizes = '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 100vw';
+const coverSizes = '(min-width: 1152px) 530px, (min-width: 768px) 45vw, 100vw';
 
 export default function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="section-work relative overflow-hidden py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <h2 id="work-title" className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Selected work</h2>
-        <div className="grid gap-6 md:grid-cols-2">
+    <section id="work" aria-labelledby="work-title" className="section-work relative overflow-hidden py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <h2 id="work-title" className="mb-7 text-4xl font-bold tracking-tight md:text-5xl">Selected work</h2>
+        <WorkPreview>
           {projects.map((project, index) => {
-            const featured = index === 0;
-            const verticalPan = featured || project.slug === 'spiritkawanua' || project.slug === 'aegis';
+            const firstRow = index < 2;
+            const lastCard = index === projects.length - 1;
+            const verticalPan = index === 0 || project.slug === 'spiritkawanua' || project.slug === 'aegis';
             const { props: hoverCover } = getImageProps({
               src: project.gallery[0] ?? project.thumbnail,
               alt: '',
@@ -26,9 +28,9 @@ export default function Work() {
             return (
               <article
                 key={project.slug}
-                className={['group relative flex flex-col rounded-3xl border border-white/10 bg-[#111] focus-within:border-white/50', styles.card, verticalPan && styles.vertical, featured && 'md:col-span-2 md:grid md:grid-cols-2'].filter(Boolean).join(' ')}
+                className={['group relative flex flex-col rounded-2xl border border-white/10 bg-[#111] focus-within:border-white/50', styles.card, verticalPan && styles.vertical, firstRow ? 'lg:col-span-3' : 'lg:col-span-2', lastCard && 'md:max-lg:col-span-2 md:max-lg:grid md:max-lg:grid-cols-2'].filter(Boolean).join(' ')}
               >
-                <div className={'relative aspect-[21/13] overflow-hidden rounded-t-3xl bg-black' + (featured ? ' md:aspect-auto md:rounded-tr-none md:rounded-bl-3xl' : '')}>
+                <div className={'relative h-36 overflow-hidden rounded-t-2xl bg-black sm:h-40' + (lastCard ? ' md:max-lg:h-auto md:max-lg:rounded-tr-none md:max-lg:rounded-bl-2xl' : '')}>
                   <picture className="absolute inset-0">
                     <source
                       media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
@@ -51,27 +53,29 @@ export default function Work() {
                     <FiArrowUpRight size={16} />
                   </span>
                 </div>
-                <div className={'flex flex-1 flex-col p-6' + (featured ? ' lg:p-9' : '')}>
-                  <p className="mb-2 text-sm text-white/65">{project.category}{project.year && <> · {project.year}</>}</p>
-                  <h3 className={'mb-3 text-2xl font-bold' + (featured ? ' md:text-3xl' : '')}>{project.title}</h3>
-                  <p className="mb-5 text-sm leading-relaxed text-white/70">{project.overview}</p>
-                  <ul aria-label="Technology stack" className="mb-5 flex flex-wrap gap-2 text-xs text-white/75">
-                    {project.stack.map((technology) => (
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="mb-1 text-xs text-white/65">{project.category}{project.year && <> · {project.year}</>}</p>
+                  <h3 className="mb-2 text-xl font-bold">{project.title}</h3>
+                  <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-white/70">{project.description}</p>
+                  <ul aria-label="Technology stack" className="mb-2 flex flex-wrap gap-1.5 text-xs text-white/75">
+                    {project.stack.slice(0, 3).map((technology) => (
                       <TechnologyBadge key={technology} name={technology} />
                     ))}
                   </ul>
                   <Link
                     href={'/projects/' + project.slug}
-                    aria-label={'Read case study for ' + project.title}
-                    className="mt-auto inline-flex w-fit items-center gap-2 rounded-md py-2 text-sm font-semibold after:absolute after:inset-0 after:rounded-3xl group-hover:underline"
+                    data-project-preview={project.slug}
+                    aria-haspopup="dialog"
+                    aria-label={'Preview ' + project.title}
+                    className="mt-auto inline-flex w-fit items-center gap-2 rounded-md min-h-11 text-sm font-semibold after:absolute after:inset-0 after:rounded-3xl group-hover:underline"
                   >
-                    Read case study <FiArrowUpRight aria-hidden="true" />
+                    Preview project <FiArrowUpRight aria-hidden="true" />
                   </Link>
                 </div>
               </article>
             );
           })}
-        </div>
+        </WorkPreview>
       </div>
     </section>
   );
