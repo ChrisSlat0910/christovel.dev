@@ -1,3 +1,4 @@
+export const portraitPath = '/hero-christovel.webp';
 export const professionalTitle = 'Software Engineer | Full Stack Developer';
 export const cvPath = '/Christovel_Clever_Slat_Frontend_CV.pdf';
 export const cvFilename = 'CV_Christovel_Slat_SE.pdf';

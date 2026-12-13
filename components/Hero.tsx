@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cvFilename, cvPath } from "@/lib/profile";
+import { cvFilename, cvPath, portraitPath } from "@/lib/profile";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 
 export default function Hero() {
@@ -44,7 +44,7 @@ export default function Hero() {
             {/* Main Image */}
             <div className="relative w-full rounded-3xl overflow-hidden aspect-square shadow-2xl border border-white/10 bg-[#111]">
               <Image
-                src="/hero-christovel.webp"
+                src={portraitPath}
                 alt="Christovel Clever Slat"
                 fill
                 sizes="(min-width: 1024px) 440px, (min-width: 640px) 160px, 128px"
