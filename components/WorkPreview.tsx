@@ -30,7 +30,7 @@ export default function WorkPreview({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6" onClick={openPreview}>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6" onClickCapture={openPreview}>
         {children}
       </div>
       {slug && <ProjectPreview key={slug} slug={slug} onClose={closePreview} />}
